@@ -32,6 +32,15 @@ class HealthCheckControllerTest extends AbstractBaseFunctionalTestCase
 
         $responseData = json_decode((string) $response->getContent(), true);
         self::assertIsArray($responseData);
-        self::assertSame(['database_connection' => true, 'database_entities' => true], $responseData);
+        self::assertSame(
+            [
+                'identifier' => null,
+                'status' => [
+                    'database_connection' => true,
+                    'database_entities' => true,
+                ],
+            ],
+            $responseData,
+        );
     }
 }

@@ -5,6 +5,7 @@ parameters:
   health_check_bundle_status_is_ready: false
   health_check_bundle_enable_status_version_inspector: false
   health_check_bundle_status_version: ''
+  health_check_bundle_identifier: null
 
 services:
   _defaults:
@@ -20,6 +21,10 @@ services:
     arguments:
       $serviceStatusInspector: '@smartassert.health_check_bundle.service_status_inspector.status'
     tags: ['controller.service_arguments']
+
+  SmartAssert\HealthCheckBundle\Services\Identifier:
+    arguments:
+      $identifier: '%health_check_bundle_identifier%'
 
   SmartAssert\DoctrineInspectors\QueryInspector: ~
   SmartAssert\DoctrineInspectors\EntityMappingInspector: ~

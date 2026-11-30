@@ -12,27 +12,13 @@ services:
     autowire: true
     autoconfigure: true
 
-#  smartassert.health_check_bundle.health_check.foo:
-#    class: SmartAssert\HealthCheckBundle\Services\Foo
-#    arguments:
-#      $serviceStatusInspector: '@smartassert.health_check_bundle.service_status_inspector.health_check'
-#      $identifier: '%health_check_bundle_identifier%'
-
   SmartAssert\HealthCheckBundle\Controller\HealthCheckController:
     arguments:
-#      $foo: '@Identifier'
       $serviceStatusInspector: '@smartassert.health_check_bundle.service_status_inspector.health_check'
     tags: ['controller.service_arguments']
 
-#  smartassert.health_check_bundle.status.foo:
-#    class: SmartAssert\HealthCheckBundle\Services\Foo
-#    arguments:
-#      $serviceStatusInspector: '@smartassert.health_check_bundle.service_status_inspector.status'
-#      $identifier: '%health_check_bundle_identifier%'
-
   SmartAssert\HealthCheckBundle\Controller\StatusController:
     arguments:
-#      $foo: '@Identifier'
       $serviceStatusInspector: '@smartassert.health_check_bundle.service_status_inspector.status'
     tags: ['controller.service_arguments']
 

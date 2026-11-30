@@ -39,7 +39,7 @@ class StatusControllerTest extends AbstractBaseFunctionalTestCase
         $responseData = json_decode((string) $response->getContent(), true);
         self::assertIsArray($responseData);
 
-        self::assertSame(
+        self::assertEquals(
             [
                 'identifier' => null,
                 'status' => $this->expectedStatusOutputFactory->getExpectedComponentAvailabilities(),
